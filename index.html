@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #65c7f7);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: fade 0.8s ease;
+}
+
+.active {
+  display: flex;
+}
+
+/* 🔥 BIG IMAGE STYLE */
+img {
+  width: 45vw;
+  max-width: 350px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  transition: 0.4s;
+}
+
+img:hover {
+  transform: scale(1.08);
+}
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  background: #ff4d6d;
+  color: white;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ✨ floating circles */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  animation: float 6s infinite ease-in;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* 📱 mobile optimization */
+@media (max-width: 600px) {
+  img {
+    width: 40vw;
+    height: 200px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="img1.jpeg">
+  <button class="btn" onclick="nextPage(2)">Neku Oka Surprise</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="container">
+
+    <div class="card">
+      <img src="img2.jpeg">
+      <button class="btn" onclick="nextPage(3)">Chusthava</button>
+    </div>
+
+    <div class="card">
+      <img src="img3.jpeg">
+      <button class="btn" onclick="nextPage(4)">Chudava</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- YES PATH -->
+<div class="page" id="page3">
+  <img src="img4.jpeg">
+  <button class="btn" onclick="nextPage(5)">Hehe Chudu</button>
+</div>
+
+<!-- NO PATH -->
+<div class="page" id="page4">
+  <img src="img5.jpeg">
+  <button class="btn" onclick="nextPage(5)">Chudachu ga</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="page5">
+  <img src="final.jpeg">
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  let pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+}
+
+// ✨ floating effect
+setInterval(() => {
+  let c = document.createElement("div");
+  c.className = "circle";
+  c.style.width = c.style.height = (20 + Math.random()*40) + "px";
+  c.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(c);
+
+  setTimeout(() => c.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
